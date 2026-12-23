@@ -1,0 +1,23 @@
+{
+  "//": "Claude Code .mcp.json — turn Claude into a security analyst.",
+  "//keys": "Create free API keys at shodan.io and virustotal.com, then paste below. Review any third-party server's code before running it.",
+  "mcpServers": {
+    "threat-intel": {
+      "//": "A CVE / threat-intel MCP (e.g. a community cve-mcp-server). Gives Claude: CVE lookup, EPSS exploit scores, CISA KEV (known-exploited), MITRE ATT&CK, Shodan, VirusTotal.",
+      "command": "python",
+      "args": ["-m", "cve_mcp_server"],
+      "env": {
+        "SHODAN_API_KEY": "YOUR_SHODAN_KEY",
+        "VIRUSTOTAL_API_KEY": "YOUR_VT_KEY"
+      }
+    },
+    "github": {
+      "//": "Official GitHub MCP — let Claude review your repos for vulnerabilities before you ship.",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "YOUR_GITHUB_TOKEN"
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+# Claude → SOC Analyst Kit
+
+Everyone uses Claude to write code. This kit turns it into a **security analyst** that checks live threat intelligence and reviews your code before you ship.
+
+It's three small pieces:
+
+| Piece | File | What it does |
+|---|---|---|
+| **Threat-intel + GitHub connectors** | [`.mcp.json`](.mcp.json) | Gives Claude live CVE lookup, EPSS exploit scores, CISA KEV (known-exploited), MITRE ATT&CK, Shodan, VirusTotal — plus read access to your repos. |
+| **A security-review Skill** | [`skills/security-review/SKILL.md`](skills/security-review/SKILL.md) | Makes Claude triage code/PRs the same way every time and flag known-exploited CVEs. |
+| **Setup walkthrough** | [`SETUP.md`](SETUP.md) | Step-by-step: keys, where files go, the payoff. |
+
+## The payoff
+
+Ask Claude:
+
+> "Is CVE-2026-1337 being exploited in the wild?"
+
+It checks **CISA KEV** + the **EPSS** score + **Shodan** exposure and answers in seconds — with a patch recommendation. That's not a chatbot. That's a tier-one analyst that never sleeps.
+
+## Quick start
+
+1. Copy [`.mcp.json`](.mcp.json) into your project (Claude Code reads it as `.mcp.json`). Add your own free API keys.
+2. Drop [`skills/security-review/SKILL.md`](skills/security-review/SKILL.md) into your skills folder.
+3. Follow [`SETUP.md`](SETUP.md) for the details.
+
+## ⚠️ Read before you run
+
+- Any community MCP server is **third-party code** touching security APIs. **Read it before you run it.**
+- Use **your own** API keys, with the least scope that works.
+- **Never** point these tools at employer systems or sensitive/production data. This kit is for your own learning lab.
+- These are **examples** — not the only way to do this. Swap in whatever connectors and tools you prefer.
+
+---
+
+Built by **Root Cause Security** — defensive security, pentesting & scam breakdowns, all in an isolated lab.
+▶️ YouTube / TikTok / Instagram: **@rootcausesecurity**
