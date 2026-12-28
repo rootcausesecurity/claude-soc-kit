@@ -1,6 +1,6 @@
 # Claude → SOC Analyst Kit
 
-**Free Claude files from the videos:** [save-your-limit](save-your-limit) (your Claude limit lasts longer), [check-before-install](check-before-install) (check a skill before you install it), [ask-before-delete](ask-before-delete) (Claude asks before it deletes), [check-my-claude](check-my-claude) (5 things hackers check in your Claude). Not affiliated with Anthropic.
+**Free Claude files from the videos:** [save-your-limit](save-your-limit) (your Claude limit lasts longer), [check-before-install](check-before-install) (check a skill before you install it), [ask-before-delete](ask-before-delete) (Claude asks before it deletes), [check-my-claude](check-my-claude) (5 things hackers check in your Claude), [hacker-hunter](hacker-hunter) (5 free tools, links and setup). Not affiliated with Anthropic.
 
 Everyone uses Claude to write code. This kit turns it into a **security analyst** that checks live threat intelligence and reviews your code before you ship.
 
