@@ -5,7 +5,7 @@ From the video "Hacker vs SOC Analyst. Round 2." Free, by hand or with Claude (`
 The quick way, all three checks in one go:
 
 ```
-sudo ./check.sh
+sudo bash check.sh
 ```
 
 ## Punch 1: the program without a file
