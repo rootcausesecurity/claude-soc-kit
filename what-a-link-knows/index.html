@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What one link knows about you</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<style>
+:root{--ink:#1d140b;--cloth:#f3e8d0;--red:#d93a33;--gold:#ffd95e;--mint:#62e9bf}
+*{box-sizing:border-box;margin:0}
+body{background:#10130f;color:#fbf2df;font:17px/1.55 Georgia,"Times New Roman",serif;padding:28px 18px 60px}
+main{max-width:620px;margin:0 auto}
+h1{font-size:clamp(32px,9vw,50px);line-height:1.06;letter-spacing:-.02em}
+h1 b{color:#ff7068}
+.lead{margin:14px 0 26px;color:#d9cdb4}
+.tag{background:var(--cloth);color:var(--ink);border-radius:8px;padding:16px 18px;margin:0 0 14px;outline:2px dashed var(--red);outline-offset:-8px;position:relative}
+.tag small{font:700 13px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:#80613a;text-transform:uppercase}
+.tag strong{display:block;font-size:clamp(23px,6.6vw,32px);line-height:1.2;margin:6px 0 4px;overflow-wrap:anywhere}
+.tag p{font-size:15px;color:#54432c}
+canvas{width:150px;height:150px;border-radius:6px;display:block;margin:8px 0 4px;background:#fff}
+h2{font-size:25px;margin:34px 0 10px;color:var(--gold)}
+ol,ul{padding-left:22px}li{margin:7px 0}
+.ok{color:var(--mint);font-weight:700}
+footer{margin-top:36px;color:#a99c83;font-size:14px}
+</style></head><body><main>
+<h1>You opened 1 link.<br><b>Here is what it can see.</b></h1>
+<p class="lead">This page reads your own browser and shows you the result. <span class="ok">It sends nothing and saves nothing.</span> Don't believe me: the whole page is one file, press "view source".</p>
+<div id="out"></div>
+<h2>Try this</h2>
+<p>Write down the fingerprint. Now delete your cookies, or open this page in a private window. Did the fingerprint change? In many browsers it doesn't. That is why deleting cookies is not enough.</p>
+<h2>How to show less</h2>
+<ul><li>Brave, Firefox and Safari hide or blur part of this. Tor Browser hides the most.</li><li>A VPN hides your city. It does not hide your phone, your clock or your fingerprint.</li><li>The best habit costs nothing: don't type a card number or a password on a page that you reached through a link in a message. Open the app or type the address yourself.</li></ul>
+<h2>Why it matters</h2>
+<p>Criminals use the same data twice. First to show you a fake page that fits: your language, your city, your phone. Second to show security people something harmless, like a shop or an error page. It is called cloaking.</p>
+<footer>Root Cause Security, hacker vs SOC analyst. Free, made for awareness. Sources: Netcraft (12 August 2026), Abnormal AI (25 June 2026), EFF, MDN.</footer>
+</main>
+<script>
+const out=document.getElementById('out');
+const add=(k,v,p,el)=>{const d=document.createElement('div');d.className='tag';const s=document.createElement('small');s.textContent=k;const b=document.createElement('strong');b.textContent=v;const t=document.createElement('p');t.textContent=p;d.append(s);if(el)d.append(el);d.append(b,t);out.append(d)};
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+(async()=>{
+ add('1. City','Your internet address tells it','Every site you open gets your IP address, and free lists turn it into a city (not your street, and sometimes the wrong city). This page doesn\'t look it up, because it would have to ask another server.');
+ let model='',sys='';
+ try{const u=await navigator.userAgentData.getHighEntropyValues(['model','platform','platformVersion']);model=u.model;sys=u.platform+' '+u.platformVersion}catch(e){}
+ const ua=navigator.userAgent,guess=/iPhone/.test(ua)?'iPhone':/iPad/.test(ua)?'iPad':/Android/.test(ua)?'Android phone':/Windows/.test(ua)?'Windows computer':/Mac/.test(ua)?'Mac':/Linux/.test(ua)?'Linux computer':'hidden';
+ add('2. Phone',model||guess,(model?'Your browser gives the exact model. ':'Your browser keeps the exact model for itself. ')+(sys?'System: '+sys+'. ':'')+'Screen: '+screen.width+' × '+screen.height+'. Language: '+navigator.language+'.');
+ let bat='hidden',bp='Your browser does not share it. iPhones and Firefox never do.';
+ try{const b=await navigator.getBattery();bat=Math.round(b.level*100)+'%'+(b.charging?', charging':'');bp='Chrome and Samsung Internet on Android share it with every https page, without asking.'}catch(e){}
+ add('3. Battery',bat,bp);
+ const z=Intl.DateTimeFormat().resolvedOptions().timeZone;
+ add('4. Clock',new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+', '+z,'The time where you are. Enough to guess when you sleep.');
+ const c=document.createElement('canvas');c.width=c.height=300;const g=c.getContext('2d');
+ g.fillStyle='#fff';g.fillRect(0,0,300,300);g.globalCompositeOperation='multiply';
+ [['#f4f',105,110],['#2dd',195,110],['#fd3',150,185]].forEach(([f,x,y])=>{g.fillStyle=f;g.beginPath();g.arc(x,y,75,0,7);g.fill()});
+ g.globalCompositeOperation='source-over';g.fillStyle='#14213a';g.font='bold 64px Georgia, serif';g.textAlign='center';g.fillText('Aa😀',150,170);g.font='17px Arial';g.fillText('How do I draw this? 1lI0O',150,272);
+ let gpu='';try{const w=document.createElement('canvas').getContext('webgl'),e=w.getExtension('WEBGL_debug_renderer_info');gpu=w.getParameter(e?e.UNMASKED_RENDERER_WEBGL:w.RENDERER)}catch(e){}
+ let fp='not possible here';
+ try{const d=new TextEncoder().encode([c.toDataURL(),gpu,screen.width,screen.height,devicePixelRatio,navigator.language,z,navigator.hardwareConcurrency,model].join('|'));fp=hex(await crypto.subtle.digest('SHA-256',d)).slice(0,16)}catch(e){}
+ add('5. Fingerprint',fp,'Your device drew this picture. Another phone draws it a tiny bit differently. Mixed with a few settings, it becomes a number that stays the same without any cookie.'+(gpu?' Graphics chip: '+gpu+'.':''),c);
+})();
+</script></body></html>
